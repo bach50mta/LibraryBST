@@ -5,6 +5,13 @@ BST::BST()
     root = nullptr;
 }
 
+string toLowerCase(string s)
+{
+    for (char &c : s)
+        c = tolower(c);
+    return s;
+}
+
 //  INSERT
 Node *BST::insert(Node *root, Book b)
 {
@@ -39,16 +46,26 @@ void BST::searchByID(string id)
     if (!p)
         cout << "Not found\n";
     else
-        cout << p->data.id << " | " << p->data.title << endl;
+        cout << root->data.id << " | " << root->data.title << " | "
+             << root->data.author << " | " << root->data.year << '\n';
 }
 
 void BST::searchByTitle(Node *root, string title)
 {
     if (!root)
         return;
+
+    string query = toLowerCase(title);
+    string current = toLowerCase(root->data.title);
+
     searchByTitle(root->left, title);
-    if (root->data.title == title)
-        cout << root->data.id << " | " << root->data.title << endl;
+
+    if (root->data.title.find(title) != string::npos)
+    {
+        cout << root->data.id << " | " << root->data.title << " | "
+             << root->data.author << " | " << root->data.year << '\n';
+    }
+
     searchByTitle(root->right, title);
 }
 
@@ -160,7 +177,7 @@ void BST::inorder(Node *root)
         return;
     inorder(root->left);
     cout << root->data.id << " | " << root->data.title << " | "
-         << root->data.author << " | " << root->data.year << endl;
+         << root->data.author << " | " << root->data.year << '\n';
     inorder(root->right);
 }
 
@@ -169,7 +186,7 @@ void BST::displayInsertionOrder()
     for (auto &b : insertionList)
     {
         cout << b.id << " | " << b.title << " | "
-             << b.author << " | " << b.year << endl;
+             << b.author << " | " << b.year << '\n';
     }
 }
 
@@ -179,7 +196,7 @@ void BST::displayReverseInsertionOrder()
     {
         Book &b = insertionList[i];
         cout << b.id << " | " << b.title << " | "
-             << b.author << " | " << b.year << endl;
+             << b.author << " | " << b.year << '\n';
     }
 }
 
